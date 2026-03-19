@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ガチャゲーム</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .gacha-box {
+      margin: 20px auto;
+      padding: 20px;
+      width: 300px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: gold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: orange;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .card {
+      margin-top: 15px;
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 20px;
+    }
+
+    .SSR { background: linear-gradient(45deg, gold, orange); color: black; }
+    .SR { background: purple; }
+    .R { background: blue; }
+    .N { background: gray; }
+
+    .log {
+      margin-top: 30px;
+      max-height: 150px;
+      overflow-y: auto;
+      text-align: left;
+      background: rgba(0,0,0,0.3);
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎰 ガチャゲーム 🎰</h1>
+  <p>ボタンを押してガチャを引こう！</p>
+
+  <div class="gacha-box">
+    <button onclick="drawGacha()">ガチャを引く</button>
+
+    <div class="result" id="resultText"></div>
+    <div id="card"></div>
+  </div>
+
+  <div class="log" id="log"></div>
+</div>
+
+<script>
+  const items = [
+    { name: "伝説の勇者", rarity: "SSR", rate: 1 },
+    { name: "最強の魔法使い", rarity: "SSR", rate: 1 },
+
+    { name: "エリート騎士", rarity: "SR", rate: 8 },
+    { name: "熟練アーチャー", rarity: "SR", rate: 8 },
+
+    { name: "一般兵士", rarity: "R", rate: 30 },
+    { name: "見習い魔法使い", rarity: "R", rate: 30 },
+
+    { name: "村人", rarity: "N", rate: 60 },
+    { name: "スライム", rarity: "N", rate: 60 }
+  ];
+
+  function getRandomItem() {
+    const total = items.reduce((sum, item) => sum + item.rate, 0);
+    let rand = Math.random() * total;
+
+    for (let item of items) {
+      if (rand < item.rate) return item;
+      rand -= item.rate;
+    }
+  }
+
+  function drawGacha() {
+    const item = getRandomItem();
+
+    const resultText = document.getElementById("resultText");
+    const card = document.getElementById("card");
+    const log = document.getElementById("log");
+
+    resultText.innerText = "結果：" + item.rarity;
+
+    card.innerHTML = `<div class="card ${item.rarity}">${item.name}</div>`;
+
+    const logEntry = document.createElement("div");
+    logEntry.textContent = `${item.rarity}：${item.name}`;
+    log.prepend(logEntry);
+  }
+</script>
+
+</body>
+</html>
